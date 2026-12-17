@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard · Legal Ops Maestro</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <main class="dash-root">
+    <header class="dash-header">
+      <a class="wordmark" href="dashboard.html" aria-label="Legal Ops Maestro home">
+        Legal Ops <span class="ms">Maestro</span><span class="dot" aria-hidden="true"></span>
+      </a>
+      <nav class="dash-nav">
+        <a href="options.html">Settings</a>
+      </nav>
+    </header>
+
+    <!-- Character badge card -->
+    <section id="badge-card" class="badge-card card">
+      <div class="badge-left">
+        <div class="badge-small-label">Your legal ops class</div>
+        <h1 id="archetype-title">—</h1>
+        <div id="archetype-subtitle" class="archetype-subtitle"></div>
+        <div class="badge-meta">
+          <span id="level-chip" class="chip chip-accent">—</span>
+          <span id="mastery-chip" class="chip" hidden></span>
+        </div>
+        <p id="evidence-line" class="evidence">Keep tracking to unlock your first badge.</p>
+        <div id="narrative-line" class="narrative" hidden></div>
+
+        <div class="badge-actions">
+          <button id="share-badge" class="btn btn-primary">Export badge PNG</button>
+        </div>
+      </div>
+      <div class="badge-right">
+        <canvas id="badge-ring" width="240" height="240"></canvas>
+      </div>
+    </section>
+
+    <!-- AI features: each button calls YOUR Worker (Settings), which runs Workers AI. -->
+    <section id="ai-card" class="card ai-features">
+      <h2>AI features</h2>
+      <p class="muted small">Each call is opt-in. You'll see exactly what's being sent before you confirm. Calls go to your own Cloudflare Worker (set it up in <a href="options.html">Settings</a>), which runs Cloudflare Workers AI in your account.</p>
+
+      <div class="ai-action-row">
+        <div>
+          <div class="ai-label">Archetype narrative</div>
+          <div class="ai-desc">A one-line description of your archetype, written from your top Core 12 categories.</div>
+        </div>
+        <button class="btn small" id="ai-narrative-btn" type="button">Generate</button>
+      </div>
+
+      <div id="ai-actions">
+        <div class="ai-action-row">
+          <div>
+            <div class="ai-label">Polished narrative of your impact</div>
+            <div class="ai-desc">Markdown summary you can drop into a resume, performance review, or LinkedIn "About".</div>
+          </div>
+          <button class="btn small" id="ai-review-btn" type="button">Generate</button>
+        </div>
+        <div class="ai-action-row">
+          <div>
+            <div class="ai-label">Bullets from your tracked work</div>
+            <div class="ai-desc">5 resume-ready bullets in your voice, drawn from how you actually spend your time.</div>
+          </div>
+          <button class="btn small" id="ai-resume-btn" type="button">Generate</button>
+        </div>
+        <div class="ai-action-row">
+          <div>
+            <div class="ai-label">Insights into your impact</div>
+            <div class="ai-desc">Patterns the AI sees, what it signals to a hiring manager, and where to lean in next.</div>
+          </div>
+          <button class="btn small" id="ai-insights-btn" type="button">Generate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key stats -->
+    <section class="stats-row">
+      <div class="stat card">
+        <div class="stat-label">Tracked today</div>
+        <div class="stat-value" id="stat-today">0h</div>
+      </div>
+      <div class="stat card">
+        <div class="stat-label">This week</div>
+        <div class="stat-value" id="stat-week">0h</div>
+      </div>
+      <div class="stat card">
+        <div class="stat-label">Tracked days</div>
+        <div class="stat-value" id="stat-days">0</div>
+      </div>
+      <div class="stat card">
+        <div class="stat-label">Total hours</div>
+        <div class="stat-value" id="stat-hours">0.0</div>
+      </div>
+      <div class="stat card">
+        <div class="stat-label">Total entries</div>
+        <div class="stat-value" id="stat-entries">0</div>
+      </div>
+    </section>
+
+    <!-- Weekly activity -->
+    <section class="card">
+      <h2>Last 7 days</h2>
+      <div class="weekly-bars" id="weekly-bars"></div>
+    </section>
+
+    <!-- Core 12 grid -->
+    <section class="card">
+      <h2>Core 12 breakdown</h2>
+      <div class="core12-grid" id="core12-grid"></div>
+    </section>
+
+    <!-- Entries -->
+    <section class="card">
+      <div class="entries-header">
+        <h2>Recent entries</h2>
+        <div>
+          <button id="export-csv" class="btn-ghost small">Export CSV</button>
+          <button id="export-json" class="btn-ghost small">Export JSON</button>
+        </div>
+      </div>
+      <div class="entries-list" id="entries-list"></div>
+    </section>
+  </main>
+
+  <!-- Share archetype modal: generated card + name + AI prompt scaffold -->
+  <div id="share-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal modal-wide">
+      <div class="share-tabs" role="tablist">
+        <button class="share-tab active" data-tab="card" role="tab" aria-selected="true" type="button">Make my badge</button>
+        <button class="share-tab" data-tab="ai" role="tab" aria-selected="false" type="button">Make one with your face</button>
+      </div>
+
+      <div class="share-tab-panel" data-panel="card">
+        <h2 id="share-modal-title">Add your name</h2>
+        <p class="muted small">Your name is saved in this browser so you don't have to type it every time.</p>
+        <div class="app-field">
+          <label for="share-archetype">Archetype</label>
+          <select id="share-archetype"></select>
+          <p class="muted small" id="share-archetype-hint" style="margin-top: 4px;"></p>
+        </div>
+        <div class="app-field">
+          <label for="share-name">Display name</label>
+          <input type="text" id="share-name" maxlength="60" placeholder="e.g. Casey Park" autocomplete="off" />
+        </div>
+        <div class="share-preview-wrap">
+          <canvas id="share-preview" width="640" height="640" aria-label="Badge preview"></canvas>
+        </div>
+        <div class="modal-actions">
+          <button id="share-cancel" class="btn-ghost" type="button">Close</button>
+          <button id="share-download" class="btn btn-primary" type="button">Download PNG</button>
+        </div>
+      </div>
+
+      <div class="share-tab-panel" data-panel="ai" hidden>
+        <h2>Make one with your face</h2>
+        <p class="muted small">Take this prompt to the image-generation tool you use. Attach a clear photo of yourself and ask it to use your face. The extension never sees the prompt, the photo, or the result.</p>
+        <textarea id="ai-prompt" rows="14" readonly></textarea>
+        <div class="modal-actions">
+          <button id="ai-prompt-copy" class="btn btn-primary" type="button">Copy prompt</button>
+          <button id="ai-tab-close" class="btn-ghost" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consent modal -->
+  <div id="consent-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Send to your Worker?</h2>
+      <ul class="consent-disclosures">
+        <li><strong>Goes to your own Cloudflare Worker</strong> at <code id="consent-worker-url">your Worker</code>, which runs a Workers AI model in your Cloudflare account.</li>
+        <li><strong>Your Worker logs only the feature, model and token counts</strong> in your D1 database, never the prompt or the answer.</li>
+        <li><strong>You are responsible for what you submit.</strong> Don't include client PII, privileged matter content, trade secrets, or API keys.</li>
+      </ul>
+      <p class="muted" style="margin:12px 0 4px 0;">What will be sent:</p>
+      <pre class="payload" id="consent-payload"></pre>
+      <div class="step-actions" style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <button id="consent-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="consent-send" class="btn btn-primary">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entry editor modal -->
+  <div id="entry-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Edit entry</h2>
+      <label>Label <input id="entry-label" type="text" /></label>
+      <label>Start time <input id="entry-start" type="datetime-local" /></label>
+      <label>Duration (minutes) <input id="entry-duration" type="number" min="0" /></label>
+      <label>Note <input id="entry-note" type="text" /></label>
+      <div style="margin-top:16px; display:flex; justify-content:space-between; gap:8px;">
+        <button id="entry-delete" class="btn btn-danger">Delete</button>
+        <div>
+          <button id="entry-cancel" class="btn btn-ghost">Cancel</button>
+          <button id="entry-save" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results modal (resume bullets, etc.) -->
+  <div id="results-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="results-title">Result</h2>
+      <div id="results-body"></div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <button id="results-copy" class="btn btn-ghost">Copy to clipboard</button>
+        <button id="results-close" class="btn btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

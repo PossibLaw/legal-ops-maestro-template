@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "display_name": "Alex Morgan",
+    "target_job": "Legal Operations Manager",
+    "industries": ["saas", "fintech"],
+    "resume_text": null,
+    "linkedin_text": null,
+    "created_at": "2026-04-09T09:00:00.000Z",
+    "updated_at": "2026-04-15T17:00:00.000Z"
+  },
+  "settings": {
+    "quick_log_mode": false,
+    "shortcut_enabled": true
+  },
+  "work_buttons": [
+    {
+      "id": "btn-contract-review",
+      "label": "Contract Review",
+      "color_token": "indigo",
+      "cloc_weights": { "7": 60, "5": 20, "11": 20 },
+      "sort_order": 0,
+      "is_archived": false,
+      "created_at": "2026-04-09T09:00:00.000Z"
+    },
+    {
+      "id": "btn-contract-negotiation",
+      "label": "Contract Negotiation",
+      "color_token": "amber",
+      "cloc_weights": { "7": 70, "9": 20, "3": 10 },
+      "sort_order": 1,
+      "is_archived": false,
+      "created_at": "2026-04-09T09:00:00.000Z"
+    },
+    {
+      "id": "btn-vendor-intake",
+      "label": "Vendor Intake",
+      "color_token": "emerald",
+      "cloc_weights": { "3": 70, "7": 20, "2": 10 },
+      "sort_order": 2,
+      "is_archived": false,
+      "created_at": "2026-04-09T09:00:00.000Z"
+    },
+    {
+      "id": "btn-template-clause",
+      "label": "Template / Clause Work",
+      "color_token": "cyan",
+      "cloc_weights": { "5": 60, "7": 30, "11": 10 },
+      "sort_order": 3,
+      "is_archived": false,
+      "created_at": "2026-04-09T09:00:00.000Z"
+    },
+    {
+      "id": "btn-internal-advice",
+      "label": "Internal Advice",
+      "color_token": "rose",
+      "cloc_weights": { "7": 60, "6": 20, "9": 20 },
+      "sort_order": 4,
+      "is_archived": false,
+      "created_at": "2026-04-09T09:00:00.000Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ent-0409-review",
+      "button_id": "btn-contract-review",
+      "label_snapshot": "Contract Review",
+      "cloc_weights_snapshot": { "7": 60, "5": 20, "11": 20 },
+      "color_token_snapshot": "indigo",
+      "start_time": "2026-04-09T14:00:00.000Z",
+      "end_time": "2026-04-09T16:00:00.000Z",
+      "duration_seconds": 7200,
+      "note": "MSA review — Acme vendor",
+      "source": "timer",
+      "created_at": "2026-04-09T16:00:00.000Z",
+      "updated_at": "2026-04-09T16:00:00.000Z"
+    },
+    {
+      "id": "ent-0409-negotiation",
+      "button_id": "btn-contract-negotiation",
+      "label_snapshot": "Contract Negotiation",
+      "cloc_weights_snapshot": { "7": 70, "9": 20, "3": 10 },
+      "color_token_snapshot": "amber",
+      "start_time": "2026-04-09T16:30:00.000Z",
+      "end_time": "2026-04-09T17:00:00.000Z",
+      "duration_seconds": 1800,
+      "note": null,
+      "source": "timer",
+      "created_at": "2026-04-09T17:00:00.000Z",
+      "updated_at": "2026-04-09T17:00:00.000Z"
+    },
+    {
+      "id": "ent-0410-review",
+      "button_id": "btn-contract-review",
+      "label_snapshot": "Contract Review",
+      "cloc_weights_snapshot": { "7": 60, "5": 20, "11": 20 },
+      "color_token_snapshot": "indigo",
+      "start_time": "2026-04-10T14:00:00.000Z",
+      "end_time": "2026-04-10T15:30:00.000Z",
+      "duration_seconds": 5400,
+      "note": "SaaS order form redline",
+      "source": "timer",
+      "created_at": "2026-04-10T15:30:00.000Z",
+      "updated_at": "2026-04-10T15:30:00.000Z"
+    },
+    {
+      "id": "ent-0410-vendor",
+      "button_id": "btn-vendor-intake",
+      "label_snapshot": "Vendor Intake",
+      "cloc_weights_snapshot": { "3": 70, "7": 20, "2": 10 },
+      "color_token_snapshot": "emerald",
+      "start_time": "2026-04-10T16:00:00.000Z",
+      "end_time": "2026-04-10T16:30:00.000Z",
+      "duration_seconds": 1800,
+      "note": null,
+      "source": "timer",
+      "created_at": "2026-04-10T16:30:00.000Z",
+      "updated_at": "2026-04-10T16:30:00.000Z"
+    },
+    {
+      "id": "ent-0411-template",
+      "button_id": "btn-template-clause",
+      "label_snapshot": "Template / Clause Work",
+      "cloc_weights_snapshot": { "5": 60, "7": 30, "11": 10 },
+      "color_token_snapshot": "cyan",
+      "start_time": "2026-04-11T14:00:00.000Z",
+      "end_time": "2026-04-11T15:00:00.000Z",
+      "duration_seconds": 3600,
+      "note": "Updated indemnity playbook",
+      "source": "timer",
+      "created_at": "2026-04-11T15:00:00.000Z",
+      "updated_at": "2026-04-11T15:00:00.000Z"
+    },
+    {
+      "id": "ent-0411-advice",
+      "button_id": "btn-internal-advice",
+      "label_snapshot": "Internal Advice",
+      "cloc_weights_snapshot": { "7": 60, "6": 20, "9": 20 },
+      "color_token_snapshot": "rose",
+      "start_time": "2026-04-11T15:30:00.000Z",
+      "end_time": "2026-04-11T16:00:00.000Z",
+      "duration_seconds": 1800,
+      "note": null,
+      "source": "timer",
+      "created_at": "2026-04-11T16:00:00.000Z",
+      "updated_at": "2026-04-11T16:00:00.000Z"
+    },
+    {
+      "id": "ent-0412-review",
+      "button_id": "btn-contract-review",
+      "label_snapshot": "Contract Review",
+      "cloc_weights_snapshot": { "7": 60, "5": 20, "11": 20 },
+      "color_token_snapshot": "indigo",
+      "start_time": "2026-04-12T14:00:00.000Z",
+      "end_time": "2026-04-12T16:00:00.000Z",
+      "duration_seconds": 7200,
+      "note": "DPA review batch",
+      "source": "timer",
+      "created_at": "2026-04-12T16:00:00.000Z",
+      "updated_at": "2026-04-12T16:00:00.000Z"
+    },
+    {
+      "id": "ent-0413-negotiation",
+      "button_id": "btn-contract-negotiation",
+      "label_snapshot": "Contract Negotiation",
+      "cloc_weights_snapshot": { "7": 70, "9": 20, "3": 10 },
+      "color_token_snapshot": "amber",
+      "start_time": "2026-04-13T14:00:00.000Z",
+      "end_time": "2026-04-13T15:00:00.000Z",
+      "duration_seconds": 3600,
+      "note": null,
+      "source": "timer",
+      "created_at": "2026-04-13T15:00:00.000Z",
+      "updated_at": "2026-04-13T15:00:00.000Z"
+    },
+    {
+      "id": "ent-0413-review",
+      "button_id": "btn-contract-review",
+      "label_snapshot": "Contract Review",
+      "cloc_weights_snapshot": { "7": 60, "5": 20, "11": 20 },
+      "color_token_snapshot": "indigo",
+      "start_time": "2026-04-13T15:30:00.000Z",
+      "end_time": "2026-04-13T16:30:00.000Z",
+      "duration_seconds": 3600,
+      "note": null,
+      "source": "timer",
+      "created_at": "2026-04-13T16:30:00.000Z",
+      "updated_at": "2026-04-13T16:30:00.000Z"
+    },
+    {
+      "id": "ent-0414-vendor",
+      "button_id": "btn-vendor-intake",
+      "label_snapshot": "Vendor Intake",
+      "cloc_weights_snapshot": { "3": 70, "7": 20, "2": 10 },
+      "color_token_snapshot": "emerald",
+      "start_time": "2026-04-14T15:00:00.000Z",
+      "end_time": "2026-04-14T16:00:00.000Z",
+      "duration_seconds": 3600,
+      "note": null,
+      "source": "timer",
+      "created_at": "2026-04-14T16:00:00.000Z",
+      "updated_at": "2026-04-14T16:00:00.000Z"
+    },
+    {
+      "id": "ent-0415-advice",
+      "button_id": "btn-internal-advice",
+      "label_snapshot": "Internal Advice",
+      "cloc_weights_snapshot": { "7": 60, "6": 20, "9": 20 },
+      "color_token_snapshot": "rose",
+      "start_time": "2026-04-15T14:00:00.000Z",
+      "end_time": "2026-04-15T15:00:00.000Z",
+      "duration_seconds": 3600,
+      "note": "Advice to Sales on NDA edge case",
+      "source": "timer",
+      "created_at": "2026-04-15T15:00:00.000Z",
+      "updated_at": "2026-04-15T15:00:00.000Z"
+    },
+    {
+      "id": "ent-0415-review",
+      "button_id": "btn-contract-review",
+      "label_snapshot": "Contract Review",
+      "cloc_weights_snapshot": { "7": 60, "5": 20, "11": 20 },
+      "color_token_snapshot": "indigo",
+      "start_time": "2026-04-15T15:30:00.000Z",
+      "end_time": "2026-04-15T16:30:00.000Z",
+      "duration_seconds": 3600,
+      "note": null,
+      "source": "timer",
+      "created_at": "2026-04-15T16:30:00.000Z",
+      "updated_at": "2026-04-15T16:30:00.000Z"
+    }
+  ],
+  "active_timer": null,
+  "onboarding": {
+    "completed": true,
+    "completed_at": "2026-04-09T09:05:00.000Z"
+  }
+}

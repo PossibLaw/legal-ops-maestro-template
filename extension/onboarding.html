@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Welcome · Legal Ops Maestro</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="onboarding.css" />
+</head>
+<body>
+  <main class="onb-root">
+    <header class="onb-header">
+      <span class="wordmark" aria-label="Legal Ops Maestro">
+        Legal Ops <span class="ms">Maestro</span><span class="dot" aria-hidden="true"></span>
+      </span>
+      <div class="step-progress">
+        <span class="dot" data-step="1"></span>
+        <span class="dot" data-step="2"></span>
+        <span class="dot" data-step="3"></span>
+        <span class="dot" data-step="4"></span>
+      </div>
+    </header>
+
+    <!-- Step 1: Welcome -->
+    <section class="step" data-step="1">
+      <h1>Track the work you already do.</h1>
+      <p class="lede">Turn it into proof of skill. Earn your legal ops class.</p>
+      <div class="card intro-card">
+        <p>Legal Ops Maestro tracks your daily work from any browser tab, maps it to the
+          <strong>Core 12 Taxonomy</strong>, and turns it into a shareable character archetype badge with
+          credible evidence — so you can explain your work at review time, on your resume, and on LinkedIn.</p>
+        <ul class="intro-bullets">
+          <li><strong>Privacy-first.</strong> All tracking data stays on this device.</li>
+          <li><strong>One click.</strong> Start, switch, or stop a timer from any tab.</li>
+          <li><strong>Opt-in AI.</strong> Generate resume bullets only when you explicitly consent.</li>
+        </ul>
+      </div>
+      <div class="core12-preview" id="core12-preview"></div>
+      <div class="step-actions">
+        <span></span>
+        <button class="btn btn-primary" data-next>Get started →</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Profile -->
+    <section class="step" data-step="2" hidden>
+      <h1>About you</h1>
+      <p class="muted">Optional. Helps tailor your work buttons and, later, your AI-generated content.</p>
+      <div class="card">
+        <label>
+          <span>Display name (optional, used only on your badge)</span>
+          <input type="text" id="display-name" maxlength="60" placeholder="e.g. Alex Rivera" />
+        </label>
+        <label>
+          <span>Target job title (or "don't know yet")</span>
+          <input type="text" id="target-job" maxlength="100" placeholder="e.g. Director of Legal Operations" />
+        </label>
+        <label>
+          <span>Where are you in your legal ops career?</span>
+          <div class="chips" id="career-chips" data-single="true">
+            <button type="button" class="chip-opt" data-val="apprentice">Just starting</button>
+            <button type="button" class="chip-opt" data-val="operator">Doing the work day-to-day</button>
+            <button type="button" class="chip-opt" data-val="virtuoso">Running programs and people</button>
+            <button type="button" class="chip-opt" data-val="architect">Leading the legal ops function</button>
+          </div>
+          <div class="small muted" style="margin-top:6px;">
+            We're not credentialing anyone — this just sets where your dashboard starts. Tracking can promote you, never demote.
+          </div>
+        </label>
+        <label>
+          <span>Industries to emphasize</span>
+          <div class="chips" id="industry-chips">
+            <button type="button" class="chip-opt" data-val="SaaS">SaaS</button>
+            <button type="button" class="chip-opt" data-val="Financial Services">Financial Services</button>
+            <button type="button" class="chip-opt" data-val="Healthcare">Healthcare</button>
+            <button type="button" class="chip-opt" data-val="Life Sciences">Life Sciences</button>
+            <button type="button" class="chip-opt" data-val="Media">Media</button>
+            <button type="button" class="chip-opt" data-val="Retail / CPG">Retail / CPG</button>
+            <button type="button" class="chip-opt" data-val="Energy">Energy</button>
+            <button type="button" class="chip-opt" data-val="BigLaw">BigLaw</button>
+            <button type="button" class="chip-opt" data-val="Boutique Law Firm">Boutique Law Firm</button>
+            <button type="button" class="chip-opt" data-val="In-house / Corporate Legal">In-house / Corporate Legal</button>
+          </div>
+        </label>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-prev>← Back</button>
+        <button class="btn btn-primary" data-next>Continue →</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Button generation / template selection -->
+    <section class="step" data-step="3" hidden>
+      <h1>Set up your work buttons</h1>
+      <p class="muted">Each button maps to the Core 12 categories. You can edit these anytime.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="templates" role="tab">Pick a template</button>
+        <button class="tab" data-tab="ai" role="tab">Personalize with AI</button>
+      </div>
+
+      <div class="tab-panel" data-panel="templates">
+        <div class="template-grid" id="template-grid"></div>
+      </div>
+
+      <div class="tab-panel hidden" data-panel="ai">
+        <div class="card">
+          <p>AI can suggest buttons tailored to your industries and target role.
+            Only your selected industries and target job are sent, to your own Cloudflare Worker
+            (Workers AI in your account). This needs the Worker connected in Settings first;
+            otherwise pick a template.</p>
+          <button id="ai-generate" class="btn btn-primary">Generate buttons with AI</button>
+          <div id="ai-result" class="ai-result hidden"></div>
+        </div>
+      </div>
+
+      <div class="preview-section card">
+        <h3>Your buttons (preview)</h3>
+        <div class="preview-buttons" id="preview-buttons"></div>
+        <div class="small muted">Tip: weights must sum to 100 per button. You can fine-tune in Settings.</div>
+        <div class="small muted">Hover any button in the popup to see how it credits the Core 12 categories. Need to track a single category directly? Settings &rarr; <strong>+ Add Core 12 category</strong>.</div>
+      </div>
+
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-prev>← Back</button>
+        <button class="btn btn-primary" data-next>Looks good →</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Done -->
+    <section class="step" data-step="4" hidden>
+      <h1>You're set up.</h1>
+      <p class="lede">Track your first piece of work today. A badge unlocks after 5 tracked days and 10 tracked hours.</p>
+      <div class="card">
+        <div class="finish-grid">
+          <div>
+            <div class="big">1.</div>
+            <p>Click the extension icon in your Chrome toolbar. Pin it for fast access.</p>
+          </div>
+          <div>
+            <div class="big">2.</div>
+            <p>Use <span class="mono">Cmd/Ctrl+Shift+L</span> to open the popup from any tab.</p>
+          </div>
+          <div>
+            <div class="big">3.</div>
+            <p>Pick a work button to start a timer. Click again to switch or stop.</p>
+          </div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-prev>← Back</button>
+        <button id="finish" class="btn btn-primary">Open my dashboard →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Consent modal (reused for AI button generation) -->
+  <div id="consent-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Send to your Worker?</h2>
+      <ul class="consent-disclosures">
+        <li><strong>Goes to your own Cloudflare Worker</strong> at <code id="consent-worker-url">your Worker</code>, which runs a Workers AI model in your Cloudflare account.</li>
+        <li><strong>Your Worker logs only the feature, model and token counts</strong> in your D1 database, never the prompt or the answer.</li>
+        <li><strong>You are responsible for what you submit.</strong> Don't include client PII, privileged matter content, trade secrets, or API keys.</li>
+      </ul>
+      <p class="muted" style="margin:12px 0 4px 0;">What will be sent:</p>
+      <pre class="payload" id="consent-payload"></pre>
+      <div class="step-actions">
+        <button id="consent-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="consent-send" class="btn btn-primary">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

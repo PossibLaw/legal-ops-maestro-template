@@ -1,0 +1,21 @@
+{
+  "name": "legal-ops-maestro-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Worker for the Legal Ops Maestro template: Workers AI in your own Cloudflare account, no third-party AI keys.",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "d1:migrate:local": "wrangler d1 migrations apply legal-ops-maestro --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply legal-ops-maestro --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260101.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^4.0.0"
+  }
+}

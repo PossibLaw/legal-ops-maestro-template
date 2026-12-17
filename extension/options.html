@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Settings · Legal Ops Maestro</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="opt-root">
+    <header class="opt-header">
+      <a class="wordmark" href="dashboard.html" aria-label="Legal Ops Maestro home">
+        Legal Ops <span class="ms">Maestro</span><span class="dot" aria-hidden="true"></span>
+      </a>
+      <nav><a href="dashboard.html">Dashboard →</a></nav>
+    </header>
+
+    <section class="card" id="worker-card">
+      <h2>Connect your Worker (AI features)</h2>
+      <p class="muted small">Tracking works without this. AI features call your own Cloudflare Worker (the <code>worker/</code> folder of this template), which runs Workers AI in your account. Paste its URL and the <code>ACCESS_TOKEN</code> you set for it. Both are stored only in this browser.</p>
+      <label>Worker URL
+        <input id="worker-url" type="url" placeholder="http://localhost:8787" autocomplete="off" />
+      </label>
+      <div class="muted small" style="margin: -4px 0 8px 0;">Local dev: <span class="mono">http://localhost:8787</span>. Deployed: <span class="mono">https://legal-ops-maestro-worker.&lt;your-subdomain&gt;.workers.dev</span>.</div>
+      <label>Access token
+        <input id="worker-token" type="password" autocomplete="off" placeholder="the ACCESS_TOKEN value" />
+      </label>
+      <div id="worker-msg" class="muted small" style="margin-top: 4px;" hidden></div>
+      <div class="row-actions">
+        <button id="worker-save" class="btn btn-primary">Save</button>
+        <button id="worker-test" class="btn">Test connection</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Profile</h2>
+      <label>Display name <input id="profile-name" type="text" maxlength="60" /></label>
+      <label>Target job title <input id="profile-target" type="text" maxlength="100" /></label>
+      <label>Career stage
+        <select id="profile-career-stage">
+          <option value="">— Not specified —</option>
+          <option value="apprentice">Just starting</option>
+          <option value="operator">Doing the work day-to-day</option>
+          <option value="virtuoso">Running programs and people</option>
+          <option value="architect">Leading the legal ops function</option>
+        </select>
+      </label>
+      <div class="muted small" style="margin: -4px 0 8px 0;">Acts as a floor for your dashboard level. Tracking can promote you, never demote.</div>
+      <label>Industries (comma-separated) <input id="profile-industries" type="text" /></label>
+      <label>Resume text (optional — used only as AI context, with consent)
+        <textarea id="profile-resume" rows="6" placeholder="Paste your resume or LinkedIn About section here."></textarea>
+      </label>
+      <label>LinkedIn text (optional)
+        <textarea id="profile-linkedin" rows="4" placeholder="Paste your LinkedIn About or recent posts, optional."></textarea>
+      </label>
+      <div class="row-actions">
+        <button id="save-profile" class="btn btn-primary">Save profile</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Work buttons</h2>
+      <p class="muted small">Each button's Core 12 weights must sum to 100. Hover any button in the popup to see its blend.</p>
+      <div id="buttons-editor" class="buttons-editor"></div>
+      <div class="row-actions">
+        <button id="add-button" class="btn">+ Add button</button>
+        <button id="add-core12-button" class="btn">+ Add Core 12 category</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Data</h2>
+      <div class="row-actions">
+        <button id="import-btn" class="btn">Import JSON…</button>
+        <input id="import-file" type="file" accept="application/json" style="display:none" />
+        <button id="delete-all" class="btn btn-danger">Delete all data</button>
+      </div>
+      <div class="muted small" style="margin-top:8px;">
+        Delete requires typing <span class="mono">DELETE</span> to confirm. Use exports from the Dashboard before deleting.
+      </div>
+    </section>
+  </main>
+
+  <!-- Button editor modal -->
+  <div id="button-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="button-modal-title">Edit button</h2>
+      <label>Label <input id="b-label" type="text" maxlength="60" /></label>
+      <label>Color
+        <select id="b-color">
+          <option value="indigo">Indigo</option>
+          <option value="amber">Amber</option>
+          <option value="emerald">Emerald</option>
+          <option value="rose">Rose</option>
+          <option value="cyan">Cyan</option>
+          <option value="violet">Violet</option>
+          <option value="pink">Pink</option>
+          <option value="sky">Sky</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Core 12 weights (must sum to 100)</legend>
+        <div id="b-weights" class="weights-grid"></div>
+        <div id="b-sum" class="sum-row">Sum: <span>0</span></div>
+      </fieldset>
+      <div style="margin-top:16px; display:flex; justify-content:space-between; gap:8px;">
+        <button id="b-archive" class="btn btn-danger">Archive</button>
+        <div>
+          <button id="b-cancel" class="btn btn-ghost">Cancel</button>
+          <button id="b-save" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core 12 category picker modal: each tile creates a 100%-weight button -->
+  <div id="core12-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Add a Core 12 category</h2>
+      <p class="muted small">Pick a category to add as a single-Core button (100% weight). Useful for work that doesn't fit a blended template, or to track a Core 12 category directly. You can rename it after creating.</p>
+      <div id="core12-grid" class="core12-grid"></div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <button id="core12-cancel" class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Delete all data</h2>
+      <p>This permanently removes all entries, buttons, profile, and settings. Export first if you want a backup.</p>
+      <label>Type <span class="mono">DELETE</span> to confirm
+        <input id="delete-confirm" type="text" autocomplete="off" />
+      </label>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <button id="delete-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="delete-ok" class="btn btn-danger" disabled>Delete everything</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

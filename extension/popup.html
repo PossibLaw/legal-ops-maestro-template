@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Legal Ops Maestro</title>
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app" class="popup-root">
+    <header class="popup-header">
+      <a class="wordmark" href="dashboard.html" target="_blank" rel="noopener" aria-label="Open Legal Ops Maestro dashboard">
+        Legal Ops <span class="ms">Maestro</span><span class="dot" aria-hidden="true"></span>
+      </a>
+      <div class="header-actions">
+        <button id="mode-toggle" class="btn-ghost small" title="Toggle quick-log mode">
+          <span id="mode-label">Timer</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="active-timer" class="active-timer hidden">
+      <div class="active-label" id="active-label">—</div>
+      <div class="active-elapsed mono" id="active-elapsed">00:00:00</div>
+      <div class="active-actions">
+        <button id="stop-btn" class="btn btn-primary">Stop</button>
+      </div>
+    </section>
+
+    <section id="no-timer" class="no-timer">
+      <div class="muted small" id="hint-line">Click a work button below to start tracking.</div>
+    </section>
+
+    <section id="tracked-today" class="tracked-today" hidden>
+      <span class="td-label">Tracked today</span>
+      <span class="td-value mono" id="td-value">—</span>
+      <span class="td-meta muted small" id="td-meta"></span>
+    </section>
+
+    <section class="buttons-section">
+      <div class="buttons-list" id="buttons-list" role="list"></div>
+      <div id="empty-buttons" class="empty hidden">
+        <p>No work buttons yet.</p>
+        <button id="open-settings-empty" class="btn btn-primary">Create work buttons</button>
+      </div>
+      <p class="tracker-tip muted small" id="tracker-tip" hidden>
+        Tip: hover a work button to see Core 12 credits. Customize percentages or add buttons in <a href="#" id="tip-settings-link">Settings</a>.
+      </p>
+    </section>
+
+    <section class="note-section" id="note-section" style="display:none;">
+      <input id="note-input" type="text" placeholder="Optional note…" maxlength="200" />
+    </section>
+
+    <footer class="popup-footer">
+      <button id="open-dashboard" class="btn-ghost small">Dashboard →</button>
+      <button id="open-options" class="btn-ghost small">Settings</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

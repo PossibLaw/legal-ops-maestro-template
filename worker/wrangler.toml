@@ -1,0 +1,51 @@
+# Legal Ops Maestro template Worker.
+# Everything below runs in YOUR Cloudflare account. No third-party AI keys.
+# Setup steps: see the README, "Set up the Worker".
+
+name = "legal-ops-maestro-worker"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# No `routes` here: `wrangler deploy` publishes to your free
+# https://legal-ops-maestro-worker.<your-subdomain>.workers.dev URL.
+# To use your own domain, add a route (and add the domain to the extension's
+# host_permissions in extension/manifest.json).
+
+# D1 database (usage log). Create it in your account with:
+#   npx wrangler d1 create legal-ops-maestro
+# then paste the database_id it prints below. Local dev (`wrangler dev`) works
+# with the placeholder as-is.
+[[d1_databases]]
+binding = "DB"
+database_name = "legal-ops-maestro"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "src/db/migrations"
+
+# KV namespace (daily AI call counter). Create it with:
+#   npx wrangler kv namespace create KV
+# then paste the id it prints below. Local dev works with the placeholder.
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Workers AI. No key: billed to (and free-tier-limited by) your Cloudflare account.
+# `remote = true`: Workers AI always runs on Cloudflare, even during `npm run dev`,
+# so local dev needs `npx wrangler login` once. (`wrangler dev --local` starts
+# without login, but AI calls then return 502.)
+[ai]
+binding = "AI"
+remote = true
+
+[vars]
+ENVIRONMENT = "production"
+# Workers AI model ids. Browse others at https://developers.cloudflare.com/workers-ai/models/
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+AI_FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct-awq"
+# Max AI calls per UTC day (protects your bill if the token leaks).
+DAILY_AI_LIMIT = "50"
+
+# Secret (never put it in this file):
+#   ACCESS_TOKEN   your personal token; the extension sends it as a Bearer token.
+#                  Remote: npx wrangler secret put ACCESS_TOKEN
+#                  Local:  put ACCESS_TOKEN=... in worker/.dev.vars (gitignored)
